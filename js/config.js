@@ -6,7 +6,8 @@
 // Configuración de la API
 const API_CONFIG = {
     // URL base del backend (CodeIgniter)
-    BASE_URL: 'http://localhost:8080',
+    // En Docker: usar el nombre del servicio, en desarrollo local: localhost
+    BASE_URL: window.location.hostname === 'localhost' ? 'http://localhost:8080' : 'http://backend:80',
     
     // Endpoints de la API
     ENDPOINTS: {

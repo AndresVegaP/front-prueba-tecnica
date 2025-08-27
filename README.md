@@ -25,10 +25,32 @@ Frontend de la aplicación monolítica de gestión de tareas que proporciona:
 
 ### Prerrequisitos
 
-- Backend CodeIgniter ejecutándose en `http://localhost:8080`
-- Navegador web moderno (Chrome, Firefox, Safari, Edge)
+- Docker y Docker Compose instalados
+- Git para clonar el repositorio
 
-### Pasos para Acceder al Frontend
+### Opción 1: Ejecutar con Docker (Recomendado)
+
+1. **Clonar el repositorio:**
+   ```bash
+   git clone https://github.com/AndresVegaP/front-prueba-tecnica.git
+   cd front-prueba-tecnica
+   ```
+
+2. **Levantar todos los servicios (Frontend + Backend + Base de datos):**
+   ```bash
+   docker-compose up -d
+   ```
+
+3. **Verificar que todos los servicios estén ejecutándose:**
+   ```bash
+   docker-compose ps
+   ```
+
+4. **Acceder a la aplicación:**
+   - **Frontend:** http://localhost:3000
+   - **Backend API:** http://localhost:8080
+
+### Opción 2: Desarrollo Local
 
 1. **Asegurar que el backend esté ejecutándose:**
    ```bash
@@ -38,7 +60,7 @@ Frontend de la aplicación monolítica de gestión de tareas que proporciona:
 
 2. **Abrir el navegador** y acceder a:
    ```
-   http://localhost:8080
+   http://localhost:3000
    ```
 
 3. **¡Listo!** La interfaz estará disponible inmediatamente.
@@ -89,6 +111,55 @@ Frontend de la aplicación monolítica de gestión de tareas que proporciona:
 - **Mobile**: Layout vertical, botones táctiles grandes
 - **Tablet**: Layout híbrido, navegación optimizada
 - **Desktop**: Layout completo, funcionalidades avanzadas
+
+## 🐳 Configuración Docker
+
+### Servicios Incluidos
+
+El `docker-compose.yml` incluye tres servicios:
+
+1. **Frontend (Nginx)**: Puerto 3000
+   - Sirve los archivos HTML, CSS y JavaScript
+   - Configuración optimizada para archivos estáticos
+   - Compresión gzip habilitada
+
+2. **Backend (CodeIgniter)**: Puerto 8080
+   - API REST para gestión de tareas
+   - Conectado a PostgreSQL
+   - Filtros de seguridad y CORS
+
+3. **PostgreSQL**: Puerto 5432
+   - Base de datos para persistencia
+   - Inicialización automática con datos de prueba
+
+### Comandos Docker Útiles
+
+```bash
+# Levantar todos los servicios
+docker-compose up -d
+
+# Ver logs de todos los servicios
+docker-compose logs -f
+
+# Ver logs de un servicio específico
+docker-compose logs -f frontend
+docker-compose logs -f backend
+docker-compose logs -f postgres
+
+# Detener todos los servicios
+docker-compose down
+
+# Detener y eliminar volúmenes
+docker-compose down --volumes
+
+# Reconstruir imágenes
+docker-compose build --no-cache
+
+# Ejecutar comandos en contenedores
+docker-compose exec frontend sh
+docker-compose exec backend bash
+docker-compose exec postgres psql -U andresvega -d todo_app
+```
 
 ## 🔧 Estructura del Código
 

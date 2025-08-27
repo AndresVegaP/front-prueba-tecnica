@@ -1,0 +1,66 @@
+version: '3.8'
+
+services:
+  # Servicio del frontend
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: todo_app_frontend
+    ports:
+      - "3000:80"
+    volumes:
+      - .:/usr/share/nginx/html
+    networks:
+      - todo_network
+    restart: unless-stopped
+    depends_on:
+      - backend
+
+  # Servicio del backend (CodeIgniter)
+  backend:
+    build:
+      context: ../back-prueba-tecnica
+      dockerfile: Dockerfile
+    container_name: todo_app_backend
+    ports:
+      - "8080:80"
+    volumes:
+      - ../back-prueba-tecnica:/var/www/html
+    environment:
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_NAME=todo_app
+      - DB_USER=andresvega
+      - DB_PASSWORD=password123
+      - APP_ENV=development
+      - APP_DEBUG=true
+    networks:
+      - todo_network
+    restart: unless-stopped
+    depends_on:
+      - postgres
+
+  # Servicio de PostgreSQL
+  postgres:
+    image: postgres:15-alpine
+    container_name: todo_app_postgres
+    environment:
+      POSTGRES_DB: todo_app
+      POSTGRES_USER: andresvega
+      POSTGRES_PASSWORD: password123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ../back-prueba-tecnica/docker/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - todo_network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+
+networks:
+  todo_network:
+    driver: bridge
