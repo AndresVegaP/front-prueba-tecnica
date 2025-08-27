@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aplicación de gestión de tareas - To-Do List">
+    <title>📝 Gestión de Tareas</title>
+    
+    <!-- Estilos CSS -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+</head>
+<body>
+    <!-- Header principal -->
+    <header class="header">
+        <div class="container">
+            <h1 class="header__title">
+                <span class="header__icon">📝</span>
+                Gestión de Tareas
+            </h1>
+            <p class="header__subtitle">Organiza tus tareas de manera eficiente</p>
+        </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="main">
+        <div class="container">
+            <!-- Formulario para agregar nueva tarea -->
+            <section class="add-task">
+                <form class="add-task__form" id="addTaskForm">
+                    <div class="add-task__input-group">
+                        <input 
+                            type="text" 
+                            id="taskTitle" 
+                            class="add-task__input" 
+                            placeholder="Escribe una nueva tarea..."
+                            maxlength="255"
+                            required
+                            aria-label="Título de la nueva tarea"
+                        >
+                        <button type="submit" class="add-task__button" id="addTaskBtn">
+                            <span class="add-task__button-text">Agregar</span>
+                            <span class="add-task__button-icon">➕</span>
+                        </button>
+                    </div>
+                    <div class="add-task__error" id="addTaskError" role="alert" aria-live="polite"></div>
+                </form>
+            </section>
+
+            <!-- Filtros y estadísticas -->
+            <section class="filters">
+                <div class="filters__stats">
+                    <span class="filters__stat" id="totalTasks">
+                        <strong>0</strong> tareas totales
+                    </span>
+                    <span class="filters__stat" id="completedTasks">
+                        <strong>0</strong> completadas
+                    </span>
+                    <span class="filters__stat" id="pendingTasks">
+                        <strong>0</strong> pendientes
+                    </span>
+                </div>
+                <div class="filters__controls">
+                    <button class="filters__button filters__button--active" data-filter="all">
+                        Todas
+                    </button>
+                    <button class="filters__button" data-filter="pending">
+                        Pendientes
+                    </button>
+                    <button class="filters__button" data-filter="completed">
+                        Completadas
+                    </button>
+                </div>
+            </section>
+
+            <!-- Lista de tareas -->
+            <section class="tasks">
+                <div class="tasks__header">
+                    <h2 class="tasks__title">Mis Tareas</h2>
+                    <button class="tasks__refresh" id="refreshTasks" title="Actualizar lista">
+                        🔄
+                    </button>
+                </div>
+                
+                <!-- Loading spinner -->
+                <div class="tasks__loading" id="tasksLoading">
+                    <div class="spinner"></div>
+                    <p>Cargando tareas...</p>
+                </div>
+
+                <!-- Mensaje cuando no hay tareas -->
+                <div class="tasks__empty" id="tasksEmpty">
+                    <div class="tasks__empty-icon">📋</div>
+                    <h3>No hay tareas</h3>
+                    <p>¡Agrega tu primera tarea para comenzar!</p>
+                </div>
+
+                <!-- Lista de tareas -->
+                <ul class="tasks__list" id="tasksList" role="list">
+                    <!-- Las tareas se cargarán dinámicamente aquí -->
+                </ul>
+
+                <!-- Mensaje de error -->
+                <div class="tasks__error" id="tasksError" role="alert" aria-live="polite">
+                    <div class="tasks__error-icon">⚠️</div>
+                    <h3>Error al cargar tareas</h3>
+                    <p id="tasksErrorMessage">No se pudieron cargar las tareas. Intenta nuevamente.</p>
+                    <button class="tasks__error-button" id="retryTasks">
+                        Reintentar
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer__text">
+                © 2025 Gestión de Tareas - Desarrollado con ❤️
+            </p>
+        </div>
+    </footer>
+
+    <!-- Modal para editar tarea -->
+    <div class="modal" id="editModal" role="dialog" aria-labelledby="editModalTitle" aria-hidden="true">
+        <div class="modal__overlay" id="modalOverlay"></div>
+        <div class="modal__content">
+            <div class="modal__header">
+                <h2 class="modal__title" id="editModalTitle">Editar Tarea</h2>
+                <button class="modal__close" id="modalClose" aria-label="Cerrar modal">
+                    ✕
+                </button>
+            </div>
+            <form class="modal__form" id="editTaskForm">
+                <div class="modal__input-group">
+                    <label for="editTaskTitle" class="modal__label">Título de la tarea:</label>
+                    <input 
+                        type="text" 
+                        id="editTaskTitle" 
+                        class="modal__input" 
+                        maxlength="255"
+                        required
+                        aria-describedby="editTaskError"
+                    >
+                    <div class="modal__error" id="editTaskError" role="alert" aria-live="polite"></div>
+                </div>
+                <div class="modal__actions">
+                    <button type="button" class="modal__button modal__button--secondary" id="cancelEdit">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="modal__button modal__button--primary" id="saveEdit">
+                        Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast notifications -->
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Scripts JavaScript -->
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/tasks.js"></script>
+    <script src="js/modal.js"></script>
+    <script src="js/toast.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
